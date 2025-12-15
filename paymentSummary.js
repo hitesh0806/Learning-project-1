@@ -1,7 +1,7 @@
-import { cart } from "./cart.js"
-import { getDeliveryOption } from "./deliveryoptions.js";
-import { getProduct } from "../products.js"
-import { formatCurrency } from "../priceCents.js";
+import { cart } from "./htmls/cart.js"
+import { getDeliveryOption } from "./htmls/deliveryoptions.js";
+import { getProduct } from "./products.js"
+import { formatCurrency } from "./priceCents.js";
 
 export function renderPaymentSummary(){
     let productPriceCents = 0;

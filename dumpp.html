@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+<body></body>
+<script>
+    class obje{
+        constructor(ele){
+            this.numbee = ele;
+        }
+    }
+    const arr = [1, 2, 3, 4, 5]
+    .map((elements) => {
+        console.log(new obje(elements));
+        return new obje(elements);
+    })
+console.log(arr);
+const obj_1 = new obje("Hitesh");
+const obj_2 = new obje("Chethan")
+console.log(obj_1);
+console.log(obj_2);
+console.log(new obje("Jenisha"));
+</script>
+</html>

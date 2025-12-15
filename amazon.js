@@ -1,5 +1,10 @@
 import { cart, addtocart } from './cart.js'
-import { products } from './products.js';
+import { formatCurrency } from '../priceCents.js';
+import { products, loadProducts } from '../products.js';
+
+loadProducts(renderGrid);
+
+function renderGrid(){
 let divcontent=``;
 products.forEach((product)=>
 {
@@ -16,14 +21,14 @@ products.forEach((product)=>
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.rating.stars*10}.png">
+              src="${product.getStartUrl()}">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            ${(product.priceCents)/100}
+            ${product.getMoneyUrl()}
           </div>
 
           <div class="product-quantity-container">
@@ -41,6 +46,8 @@ products.forEach((product)=>
             </select>
           </div>
 
+          ${product.extraInfoHTML()}
+          
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">
@@ -74,3 +81,4 @@ addtocart(productId);
 updatecartquantity();
   })
 })
+}

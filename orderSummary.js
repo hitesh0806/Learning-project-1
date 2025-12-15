@@ -1,10 +1,10 @@
 import {cart, removeproduct, updateDeliveryOption} from "./cart.js"
-import { products, getProduct } from "../products.js";
+import { products, getProduct } from "./products.js";
 import {hello} from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions, getDeliveryOption } from "./deliveryoptions.js";
-import { formatCurrency } from "../priceCents.js";
-import { renderPaymentSummary } from "./paymentSummary.js";
+import { formatCurrency } from "./priceCents.js";
+import { renderPaymentSummary } from "../paymentSummary.js";
 
 hello();
 
@@ -24,7 +24,7 @@ export function renderOrderSummary(){
     const datestring = deliver_date.format('dddd, MMMM D');
 
       cartSummary+=`
-      <div class="cart-item-container js-cart-item-container-${matchingItem.id}">
+      <div class="cart-item-container js-cart-item-container js-cart-item-container-${matchingItem.id}">
           <div class="delivery-date">
             Delivery date: ${datestring}
           </div>
@@ -40,14 +40,15 @@ export function renderOrderSummary(){
               <div class="product-price">
                 $${((matchingItem.priceCents)/100).toFixed(2)}
               </div>
-              <div class="product-quantity">
+              <div class="product-quantity js-product-quantity-${matchingItem.id}">
                 <span>
                   Quantity: <span class="quantity-label">${cartitem.quantity}</span>
                 </span>
                 <span class="update-quantity-link link-primary">
                   Update
                 </span>
-                <span class="delete-quantity-link link-primary js-delete-button" data-delete_btn-Id="${matchingItem.id}">
+                <span class="delete-quantity-link link-primary js-delete-button
+                js-delete-button-${matchingItem.id}" data-delete_btn-id="${matchingItem.id}">
                   Delete
                 </span>
               </div>
@@ -122,4 +123,4 @@ export function renderOrderSummary(){
       })
   });
 };
-renderOrderSummary();
+//renderOrderSummary();
